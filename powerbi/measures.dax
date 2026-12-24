@@ -1,0 +1,5 @@
+Customers = COUNTROWS(customers_scored)
+Churned Customers = SUM(customers_scored[churned])
+Churn Rate = DIVIDE([Churned Customers], [Customers])
+High Risk Customers = CALCULATE([Customers], customers_scored[risk_band] = "High")
+High Risk Retained = CALCULATE([High Risk Customers], customers_scored[churned] = 0)
