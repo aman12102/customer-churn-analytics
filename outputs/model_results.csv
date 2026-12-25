@@ -1,3 +1,3 @@
 model,accuracy,precision,recall,f1,tn,fp,fn,tp
-logistic_regression,0.677,0.437,0.725,0.545,604,312,92,242
-decision_tree,0.703,0.456,0.575,0.509,687,229,142,192
+logistic_regression,0.843,0.501,0.879,0.638,2222,433,60,435
+decision_tree,0.868,0.549,0.887,0.679,2295,360,56,439

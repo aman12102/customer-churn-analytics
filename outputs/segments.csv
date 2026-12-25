@@ -1,13 +1,5 @@
-contract,tenure_band,customers,churn_rate_pct
-Monthly,0-12,1255,44.9
-Monthly,13-24,860,36.9
-Monthly,25-48,576,30.2
-One year,0-12,385,22.9
-Monthly,49+,147,19.7
-One year,13-24,333,16.5
-Two year,0-12,222,10.4
-One year,25-48,377,8.8
-Two year,13-24,185,8.1
-One year,49+,294,7.5
-Two year,25-48,215,5.1
-Two year,49+,151,2.0
+complaint,activity,customers,churn_rate_pct
+Complained,Not active,158,89.2
+Complained,Active,83,71.1
+No complaint,Not active,624,36.7
+No complaint,Active,2285,2.9
