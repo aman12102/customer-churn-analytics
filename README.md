@@ -7,26 +7,27 @@ Cleans customer data, segments it with SQL, compares two churn models and prepar
     python -m pytest
 
 ## Data
-**Synthetic**: 5,000 generated customers (seed 42), plus 50 duplicate rows and 100 missing charges.
-Churn was generated from contract, tenure, support tickets, late payments and price, so the models are
-recovering patterns that were put there. These results say nothing about a real business.
+**Synthetic**: 5,000 broadband subscribers (seed 42) across six Indian cities, with three plans and rupee
+charges, plus 50 duplicate rows and 100 missing charges. Churn was generated from contract, tenure,
+service problems, late payments and price, so the models are recovering patterns that were put there.
+These results say nothing about a real business.
 
 ## Results (test set: 1,250 customers)
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Logistic regression | 0.710 | 0.459 | 0.720 | 0.561 |
-| Decision tree (depth 5) | 0.729 | 0.481 | 0.652 | 0.553 |
+| Logistic regression | 0.677 | 0.437 | 0.725 | 0.545 |
+| Decision tree (depth 5) | 0.703 | 0.456 | 0.575 | 0.509 |
 
-Predicting "no churn" for everyone would score 0.742 accuracy but find no churners. Both models use
+Predicting "no churn" for everyone would score 0.733 accuracy but find no churners. Both models use
 balanced class weights, trading accuracy for recall. Logistic regression is used for risk scores
-because it found more churners; F1 is nearly the same for both.
+because it had higher recall and F1.
 
 ![Confusion matrices](outputs/confusion_matrices.png)
 
 ## Findings (synthetic data)
-- Overall churn: 25.8%
-- By contract: Monthly 37.3%, One year 14.2%, Two year 7.5%
-- Highest segment: Monthly customers in their first 12 months, 56.2%
+- Overall churn: 26.7%
+- By contract: Monthly 38.2%, One year 14.3%, Two year 6.7%
+- Highest segment: Monthly customers with 0-12 months' tenure, 44.9%
 
 ## Recommended actions (to be tested, not proven)
 - Improve onboarding and check in during the first year for monthly customers

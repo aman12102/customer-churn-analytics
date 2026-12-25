@@ -15,24 +15,31 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 NUMERIC = ["tenure_months", "monthly_charges", "support_tickets", "late_payments", "tickets_per_year"]
-CATEGORICAL = ["contract", "payment_method"]
+CATEGORICAL = ["plan", "contract", "payment_method"]
 
 
 def make_data(n: int = 5000, seed: int = 42) -> pd.DataFrame:
-    """Synthetic customers. Churn depends on contract, tenure, tickets, late payments and price."""
+    """Synthetic broadband subscribers. Plans set the price; churn depends on several behaviours."""
     rng = np.random.default_rng(seed)
-    contract = rng.choice(["Monthly", "One year", "Two year"], n, p=[0.55, 0.25, 0.2])
-    tenure = rng.integers(1, 73, n)
-    charges = rng.normal(70, 20, n).clip(20, 140).round(2)
-    tickets = rng.poisson(1.5, n)
-    late = rng.poisson(0.6, n)
-    score = (-1.7 + 1.4 * (contract == "Monthly") - 0.9 * (contract == "Two year") - 0.03 * tenure
-             + 0.35 * tickets + 0.45 * late + 0.015 * (charges - 70))
+    city = rng.choice(["Mumbai", "Pune", "Nagpur", "Delhi", "Bengaluru", "Hyderabad"], n,
+                      p=[0.22, 0.14, 0.09, 0.22, 0.21, 0.12])
+    contract = rng.choice(["Monthly", "One year", "Two year"], n, p=[0.57, 0.27, 0.16])
+    plan = rng.choice(["Basic 50 Mbps", "Standard 100 Mbps", "Premium 300 Mbps"], n, p=[0.42, 0.40, 0.18])
+    # many recent joiners, fewer long-standing ones; long contracts tend to have longer tenure
+    tenure = np.ceil(rng.gamma(1.3, 17, n) * np.where(contract == "Monthly", 0.8, 1.35)).clip(1, 72).astype(int)
+    price = pd.Series(plan).map({"Basic 50 Mbps": 499, "Standard 100 Mbps": 799, "Premium 300 Mbps": 1299}).to_numpy()
+    charges = (price * rng.normal(1.06, 0.07, n)).round(2)  # add-ons and taxes
+    trouble = rng.gamma(1.2, 1.0, n)  # hidden service quality: drives tickets and churn
+    tickets = rng.poisson(0.9 * trouble)
+    payment = rng.choice(["UPI", "Card", "Bank transfer"], n, p=[0.58, 0.27, 0.15])
+    late = rng.poisson(np.where(payment == "Bank transfer", 0.8, 0.45))
+    score = (-1.98 + 1.2 * (contract == "Monthly") - 0.9 * (contract == "Two year") - 0.028 * tenure
+             + 0.28 * tickets + 0.2 * trouble + 0.38 * late + 0.0009 * (charges - 800))
     churned = rng.random(n) < 1 / (1 + np.exp(-score))
-    df = pd.DataFrame({"customer_id": np.arange(1, n + 1), "contract": contract,
-                       "payment_method": rng.choice(["Card", "UPI", "Bank transfer"], n),
-                       "tenure_months": tenure, "monthly_charges": charges,
-                       "support_tickets": tickets, "late_payments": late, "churned": churned.astype(int)})
+    df = pd.DataFrame({"customer_id": [f"CUS-{i:05d}" for i in range(1, n + 1)], "city": city, "plan": plan,
+                       "contract": contract, "payment_method": payment, "tenure_months": tenure,
+                       "monthly_charges": charges, "support_tickets": tickets, "late_payments": late,
+                       "churned": churned.astype(int)})
     df.loc[rng.choice(n, 100, replace=False), "monthly_charges"] = np.nan
     return pd.concat([df, df.sample(50, random_state=seed)], ignore_index=True)
 

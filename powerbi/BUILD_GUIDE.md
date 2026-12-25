@@ -5,7 +5,7 @@
 4. Bar charts: Churn Rate by contract, and by tenure_band.
 5. Matrix: contract (rows), tenure_band (columns), Churn Rate (values).
 6. Table of High risk customers with churned = 0, sorted by risk_score.
-7. Slicers: contract, payment_method, risk_band.
+7. Slicers: city, plan, contract, payment_method, risk_band.
 8. Save as `retention_dashboard.pbix` and add a screenshot to the repository.
 
 Risk scores cover all customers, including those used to train the model, so do not use the dashboard to judge accuracy.
