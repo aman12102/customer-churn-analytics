@@ -2,6 +2,15 @@
 Which telecom customers leave, and who should be contacted first? SQL segmentation, two churn models
 and data for a Power BI dashboard.
 
+## Skills shown
+| Skill | Where |
+|---|---|
+| SQL segmentation | `segments.sql` |
+| Excel PivotTable | `excel/churn_pivot.xlsx` (built with LibreOffice) |
+| Classification with Scikit-learn, feature preparation | `churn.py` |
+| Customer segmentation and KPI analysis | `churn.py`, `outputs/` |
+| Power BI and DAX (dashboard not yet built) | `powerbi/` |
+
 ## Data
 [Iranian Churn](https://archive.ics.uci.edu/dataset/563/iranian+churn+dataset), UCI Machine Learning
 Repository (2020), https://doi.org/10.24432/C5JW3Z, licensed
