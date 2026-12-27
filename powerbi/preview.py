@@ -1,5 +1,6 @@
 """Draw a layout preview of the dashboard (not a Power BI screenshot). Run from the project folder."""
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
